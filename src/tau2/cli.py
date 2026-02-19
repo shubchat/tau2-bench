@@ -52,8 +52,12 @@ def add_run_args(parser):
     parser.add_argument(
         "--agent-llm-args",
         type=json.loads,
-        default={"temperature": DEFAULT_LLM_TEMPERATURE_AGENT},
-        help=f"The arguments to pass to the LLM for the agent. Default is '{{\"temperature\": {DEFAULT_LLM_TEMPERATURE_AGENT}}}'.",
+        default={},
+        help=(
+            "JSON arguments to pass to the agent LLM. Default: '{}'. "
+            "Reasoning models (o1, o3, o4-mini, gpt-5.2, etc.) do not support temperature — "
+            "pass '{\"temperature\": 0}' explicitly only for non-reasoning models."
+        ),
     )
     parser.add_argument(
         "--user",
@@ -71,8 +75,12 @@ def add_run_args(parser):
     parser.add_argument(
         "--user-llm-args",
         type=json.loads,
-        default={"temperature": DEFAULT_LLM_TEMPERATURE_USER},
-        help=f"The arguments to pass to the LLM for the user. Default is '{{\"temperature\": {DEFAULT_LLM_TEMPERATURE_USER}}}'.",
+        default={},
+        help=(
+            "JSON arguments to pass to the user LLM. Default: '{}'. "
+            "Reasoning models (o1, o3, o4-mini, gpt-5.2, etc.) do not support temperature — "
+            "pass '{\"temperature\": 0}' explicitly only for non-reasoning models."
+        ),
     )
     parser.add_argument(
         "--task-set-name",
